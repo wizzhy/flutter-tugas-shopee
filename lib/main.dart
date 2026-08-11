@@ -1,28 +1,28 @@
-// main.dart
 import 'package:flutter/material.dart';
-import 'pages/feed_page.dart';
+import 'package:flutter_application_1/pages/splash_page.dart';
 
 void main() {
-  runApp(const VibeMusicApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const MyApp());
 }
 
-class VibeMusicApp extends StatelessWidget {
-  const VibeMusicApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Vibe Music Studio',
-      theme: ThemeData.dark().copyWith(
-        scaffoldBackgroundColor: const Color(0xFF0B0E14),
-        colorScheme: const ColorScheme.dark(
-          primary: Color(0xFF6366F1),
-          secondary: Color(0xFFEC4899),
-          surface: Color(0xFF151922),
+      title: 'Shopee',
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFFEE4D2D),
+          primary: const Color(0xFFEE4D2D),
         ),
+        scaffoldBackgroundColor: const Color(0xFFF5F5F5),
       ),
-      home: const FeedPage(),
+      home: const SplashScreen(),
     );
   }
 }
